@@ -1,0 +1,61 @@
+/* View All + My Collection — add-on styles. Uses the variables and type from styles.css. */
+#overview{position:fixed;inset:0;z-index:4;background:#000;overflow-y:auto;overscroll-behavior:contain}
+body.ov-open{overflow:hidden}
+.ov-top{position:sticky;top:0;z-index:1;display:flex;justify-content:space-between;align-items:flex-start;gap:24px;padding:38px 32px 24px;background:#000;border-bottom:1px solid var(--line)}
+#overview .wordmark{position:static}
+.ov-nav{display:flex;flex-wrap:wrap;justify-content:flex-end;gap:8px 32px}
+.ov-nav button,.ee-nav button{border:0;padding:0;font-size:11px;letter-spacing:.15em;text-align:left}
+.ov-nav .short,.ee-nav .short{display:none}
+.fav-count{display:inline-block;min-width:24px;margin-left:8px;padding:2px 6px;border:1px solid var(--line);font-size:11px;letter-spacing:0;text-align:center;color:var(--muted)}
+.fav-count.has{background:var(--ink);border-color:var(--ink);color:#000}
+.ov-intro{max-width:1600px;margin:0 auto;padding:48px 32px 0}
+.ov-heading{font-family:Georgia,'Times New Roman',serif;font-weight:400;font-size:clamp(32px,3.4vw,44px);line-height:1.1;margin:0 0 14px;outline:0}
+.ov-intro .eyebrow{margin:0}
+.ov-hint{color:var(--muted);font-size:14px;max-width:62ch;margin:14px 0 0}
+.ov-empty{border:1px solid var(--line);padding:14px 18px;margin:22px 0 0;font-size:14px;max-width:62ch}
+.ov-grid{max-width:1600px;margin:0 auto;padding:40px 32px 120px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:64px 40px}
+.ov-card{margin:0;min-width:0}
+.ov-frame{display:block;width:100%;aspect-ratio:1;padding:0;border:0;min-height:0;background:#000;cursor:zoom-in}
+.ov-frame img{display:block;width:100%;height:100%;object-fit:contain;transition:opacity .3s}
+.ov-frame:hover img{opacity:.85}
+.ov-frame:focus-visible{outline-offset:6px}
+.ov-card figcaption{display:flex;justify-content:space-between;align-items:flex-start;gap:16px;margin-top:16px;padding-top:14px;border-top:1px solid var(--line)}
+.ov-card.is-fav figcaption{border-top-color:var(--ink)}
+.ov-name{display:flex;align-items:baseline;gap:12px;min-width:0}
+.ov-no{font-size:11px;letter-spacing:.16em;color:var(--muted)}
+.ov-title{font-family:Georgia,'Times New Roman',serif;font-size:21px;line-height:1.25}
+.fav{display:inline-flex;align-items:center;gap:10px;min-height:44px;margin-top:-10px;font-size:10px;letter-spacing:.14em;color:var(--muted);white-space:nowrap;cursor:pointer;user-select:none}
+.fav input{appearance:none;flex:none;width:18px;height:18px;margin:0;border:1px solid #6a6a66;border-radius:0;display:grid;place-items:center;cursor:pointer}
+.fav input:checked{background:var(--ink);border-color:var(--ink)}
+.fav input:checked::after{content:"";width:5px;height:9px;border:solid #000;border-width:0 2px 2px 0;transform:translateY(-1px) rotate(45deg)}
+.fav:hover,.fav:has(input:checked){color:var(--ink)}
+.fav:has(input:focus-visible){outline:2px solid #fff;outline-offset:4px}
+
+/* entrance + gallery rail
+   "ENTER GALLERY" is hidden, not deleted: app.js still needs the #enter button to exist.
+   Visitors reach the slideshow from View All (SLIDESHOW, or by clicking a painting). */
+#enter{display:none}
+.enter-all{display:block}
+.actions #fav-toggle .long{float:none;font-size:inherit}
+.ee-nav{display:flex;flex-direction:column;align-items:flex-start;margin-bottom:22px}
+.ee-nav button{min-height:38px}
+.ee-mode{display:flex;align-items:center;gap:14px;margin:0 0 6px;color:var(--ink);white-space:nowrap;letter-spacing:.14em}
+.ee-mode button{border:0;min-height:32px;padding:0;font-size:10px;letter-spacing:.14em;color:var(--muted)}
+
+@media(max-width:1000px){.ov-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:52px 28px}}
+@media(max-width:850px) and (min-width:601px){.ov-top,.ov-intro,.ov-grid{padding-left:22px;padding-right:22px}}
+@media(max-width:600px){
+  .ov-top{padding:21px 20px 16px;align-items:center}
+  #overview .wordmark{font-size:13px;line-height:1.1}
+  .ov-nav{gap:18px}.ov-nav button{font-size:10px;letter-spacing:.12em}
+  .ov-nav .long,.ee-nav .long,#fav-toggle .long{display:none}.ov-nav .short{display:inline}
+  .ov-intro{padding:30px 20px 0}
+  .ov-grid{grid-template-columns:minmax(0,1fr);padding:28px 20px 90px;gap:44px}
+  .ov-title{font-size:19px}
+  .rail-bottom{display:flex;align-items:center;gap:16px}
+  .ee-nav{flex-direction:row;gap:14px;margin:0}
+  .ee-nav button{font-size:10px;letter-spacing:.1em;min-height:44px}
+  .fav-count{margin-left:5px;min-width:20px;padding:1px 4px;font-size:10px}
+  .ee-mode{margin:0 0 4px;font-size:10px}
+}
+@media(prefers-reduced-motion:reduce){.ov-frame img{transition:none}}

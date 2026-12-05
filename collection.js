@@ -115,7 +115,7 @@ function openCollection() {
 function goHome() {
   closeOverview(false);
   if (mode !== 'all') { mode = 'all'; works.splice(0, works.length, ...ALL); current = 0; }
-  if (entered) q('#home').click(); else q('#enter').focus();
+  if (entered) q('#home').click(); else viewAll.focus();
 }
 
 document.addEventListener('click', e => {
@@ -137,6 +137,7 @@ viewAll.addEventListener('click', () => openOverview(true));
 favBtn.addEventListener('click', () => { const w = works[current]; if (w) toggleFav(w.id); });
 q('#home').addEventListener('click', () => {           // back to the entrance: slideshow returns to all works
   if (mode !== 'all') { mode = 'all'; works.splice(0, works.length, ...ALL); current = 0; sync(); }
+  viewAll.focus();                                 // app.js focuses the hidden Enter button; move focus to View All instead
 });
 
 /* While View All is open, the slideshow behind it ignores the keyboard (arrows and space scroll the page instead). */

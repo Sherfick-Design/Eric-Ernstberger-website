@@ -31,8 +31,11 @@ body.ov-open{overflow:hidden}
 .fav:hover,.fav:has(input:checked){color:var(--ink)}
 .fav:has(input:focus-visible){outline:2px solid #fff;outline-offset:4px}
 
-/* entrance + gallery rail */
-.enter-all{display:block;margin-top:14px}
+/* entrance + gallery rail
+   "ENTER GALLERY" is hidden, not deleted: app.js still needs the #enter button to exist.
+   Visitors reach the slideshow from View All (SLIDESHOW, or by clicking a painting). */
+#enter{display:none}
+.enter-all{display:block}
 .actions #fav-toggle .long{float:none;font-size:inherit}
 .ee-nav{display:flex;flex-direction:column;align-items:flex-start;margin-bottom:22px}
 .ee-nav button{min-height:38px}
